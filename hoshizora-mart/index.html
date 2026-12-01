@@ -1080,7 +1080,7 @@ function showPos(s) {
   st.mode = 'interact'; $('tip').style.display = 'none';
   const u = $('ui'); u.className = 'ui-pos'; u.style.display = 'block';
   u.innerHTML = `<div class="memo"><b>お客さんの申込書メモ</b><br>ご希望：アレルギー対応ケーキ<br>受け取り日：12月24日<br>受け取り時間：19:00</div>
-    <div class="pos"><div class="pos-h">ケーキ予約 入力</div><div class="goal">申込書メモを見て、予約を入力しよう</div>
+    <div class="pos"><div class="pos-h">ケーキ予約 入力</div><div class="goal">申込書メモを見て、正しいボタンを選ぼう</div>
       <div class="pos-sum">
         <div class="row"><span class="lb">商品</span><span class="val empty" id="v-item">未選択</span></div>
         <div class="row"><span class="lb">受け取り日</span><span class="val empty" id="v-date">未選択</span>
@@ -1091,7 +1091,7 @@ function showPos(s) {
       <button class="pos-send" id="posSend" disabled>送信</button>
     </div><svg class="memo-arrow" id="memoArrow"></svg>`;
   u.onclick = e => { e.stopPropagation(); Sound.init(); if (st.mode === 'text') advance(); };
-  uiSay('', s.lead, true, '↑ 上の画面をタップして入力しよう');
+  uiSay('', s.lead, true, '↑ 上のボタンから選んでタップしよう');
   let k = 0;
   // 手順の見出しのそばから、メモを指す矢印（どの手順でも同じ位置）
   const arrow = () => {
@@ -1118,7 +1118,7 @@ function showPos(s) {
       if (b.dataset.v !== P.ans) {
         Sound.se('click');
         b.classList.remove('ng'); void b.offsetWidth; b.classList.add('ng');
-        uiSay('先輩', P.ng, true, '↑ 上の画面をタップして入力しよう');
+        uiSay('先輩', P.ng, true, '↑ 上のボタンから選んでタップしよう');
         return;
       }
       Sound.se('beep');
@@ -1126,7 +1126,7 @@ function showPos(s) {
       v.textContent = P.opts.find(o => o[0] === P.ans).join(' ');
       k++; render();
       if (k >= POS_STEPS.length) { uiSay('先輩', s.done, true, '↑ 「送信」をタップしよう'); $('posSend').disabled = false; }
-      else uiSay('', s.lead, false, '↑ 上の画面をタップして入力しよう');
+      else uiSay('', s.lead, false, '↑ 上のボタンから選んでタップしよう');
     }));
   };
   render();
